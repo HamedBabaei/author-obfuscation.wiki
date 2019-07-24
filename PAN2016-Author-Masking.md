@@ -1,6 +1,8 @@
 # Table of Content
 * 1.Overview of the Author Obfuscation
 * 2.Mansoorizadeh et al
+* 3.Keswani et al
+* 4.Mikhaylova et al
 
 
 # 1.Overview of the Author Obfuscation: Attacking the State of the Art in Authorship Verification
@@ -46,3 +48,6 @@ They believed since almost all the successful author identification approaches a
 
 Github page: https://github.com/Rahgooy/wordnet_pan
 
+# 3.Keswani et al: Author Masking through Translation
+
+# 4.Mikhaylova et al: SU@PAN’2016: Author Obfuscation
