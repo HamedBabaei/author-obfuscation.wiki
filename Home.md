@@ -1,4 +1,4 @@
-# Author Obfuscation
+# Authorship Obfuscation
 
 **Table of contents**
 - Task introduction
