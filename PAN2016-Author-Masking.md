@@ -1,4 +1,9 @@
-# Overview of the Author Obfuscation: Attacking the State of the Art in Authorship Verification
+# Table of Content
+* 1.Overview of the Author Obfuscation
+* 2.Mansoorizadeh et al
+
+
+# 1.Overview of the Author Obfuscation: Attacking the State of the Art in Authorship Verification
 
 The impact of 3 obfuscators on the performance of a total of 44 authorship verification approaches has been measured and analyzed and the best-performing obfuscator successfully impacts the decision-making process of the authorship verifiers on average in about 47% of the cases.
 
@@ -18,11 +23,26 @@ The safety of an obfuscation approach depends on it withstanding three kinds of 
 * **(2) automatic authorship analyses**:  the implementations of 15 of the most influential authorship attribution approach are available for evaluation [here](https://github.com/search?q=authorship+attribution+user:pan-webis-de).
 * **(3) deobfuscation attacks**: include attempts to undo the effects an obfuscation approach has on a text.
 
-***Measuring obfuscation impact*** which uses for automatic authorship analyses calculated as a bellow algorithm:
-
-1- Let `da` denote a document written by the author `a`.\
-2- let `DA` denote a set of documents written by authors from the set of all authors `A`.\
-3- `D = (du, DA)` is an instance of an authorship problem, where `du` is a document written by an unknown author `u`. and `DA` is a set of documents of known authorship
+The soundness of an obfuscation approach depends on its ability to transfer the semantics of an original text to its obfuscated version.\
+The sensibleness of an obfuscation approach depends on its ability (1) to create readable, ideally grammatically well-formed text, and (2) to hide the fact that a given obfuscated text has been obfuscated.
 
 ``` I remain on page 7:: Measuring obfuscation impact.```
+
+# 2.Mansoorizadeh et al: Author obfuscation using WordNet and language models
+They believed since almost all the successful author identification approaches are based on the word frequencies, the most obvious way to obfuscate a text is to distort those frequencies. So, they chose a subset of the most frequent words for an author and replace each one with one of their synonyms. In order to select the best synonym, that considered two measures: `similarity of the original word and the synonym`, the difference between the scores (probabilities) that are assigned to the original and distorted sentences by a language model. By using similarity, they aim to select words that are similar to the original word semantically, and by using a `language model` they try to favor word usages that are common.
+
+***Approach***:
+* choose 200 most frequent words from author word usage distribution and calculate the probability of each word. `score1`
+* for each selected word they generate a subset of word synonyms from WordNet(candidate words) and scored the similarity of each synonym with the original word by `Wu` and `Palmer similarity` score. `score2`
+* used train a 4-gram language model on Brown corpus by KenLM toolkit to get an original sentence and obfuscated sentence difference score( after replacement of candidate word). `score3`
+* calculate `score1*score2*score3` and choose the best replacement candidate to replace
+* adjust the best candidate word into a sentence.
+
+***Used tools***:
+* NLTK: `used for sentence and word tokenizing and lematizing`
+* KenLM: `language model for scoring sentences`
+* WordNet: `used to get synonyms of each word`
+* Pattern: `for adjusting word into a sentence`
+
+Github page: https://github.com/Rahgooy/wordnet_pan
 
