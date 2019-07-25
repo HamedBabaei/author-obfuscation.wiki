@@ -11,7 +11,7 @@ The impact of 3 obfuscators on the performance of a total of 44 authorship verif
 
 **Brennan and Greenstadt** who asked 12 laymen, writers, to mask their writing style and to imitate another author’s style. The obtained results indicate that non-professional writers are capable of influencing their style to a point at which automatic authorship attribution performs no better than random. These results have been later replicated by Brennan et al. [link to dataset page!](https://psal.cs.drexel.edu/index.php/Main_Page).
 
-Also **Almishari et al.** [3] obfuscate the reviews of 40 Yelp users, where up to 5 reviews per user were obfuscated many times over on Mechanical Turk. After obfuscation, the success rate at attributing obfuscated reviews to the correct user dropped from 95% to 55 %.
+Also **Almishari et al.**  obfuscate the reviews of 40 Yelp users, where up to 5 reviews per user were obfuscated many times over on Mechanical Turk. After obfuscation, the success rate at attributing obfuscated reviews to the correct user dropped from 95% to 55 %.
 
 And a few approaches used Machine Translation systems too.
 
