@@ -129,3 +129,6 @@ Calculation of “average values” that were obtained by calculating the averag
 ***Used Tools and corpus***:
 * NLTK
 * Paraphrase Database- short version of PPDB
+
+***Results from obfuscation with transformations***
+![transformation tables](https://github.com/HamedBabaei/author_obf/blob/master/wiki_files/mihaylova_2016_transformation_tables.JPG)
