@@ -4,7 +4,6 @@
 * 3.Keswani et al
 * 4.Mikhaylova et al
 
-
 # 1.Overview of the Author Obfuscation: Attacking the State of the Art in Authorship Verification
 
 The impact of 3 obfuscators on the performance of a total of 44 authorship verification approaches has been measured and analyzed and the best-performing obfuscator successfully impacts the decision-making process of the authorship verifiers on average in about 47% of the cases.
@@ -28,8 +27,6 @@ The safety of an obfuscation approach depends on it withstanding three kinds of 
 The soundness of an obfuscation approach depends on its ability to transfer the semantics of an original text to its obfuscated version.\
 The sensibleness of an obfuscation approach depends on its ability (1) to create readable, ideally grammatically well-formed text, and (2) to hide the fact that a given obfuscated text has been obfuscated.
 
-``` I remain on page 7:: Measuring obfuscation impact.```
-
 # 2.Mansoorizadeh et al: Author obfuscation using WordNet and language models
 They believed since almost all the successful author identification approaches are based on the word frequencies, the most obvious way to obfuscate a text is to distort those frequencies. So, they chose a subset of the most frequent words for an author and replace each one with one of their synonyms. In order to select the best synonym, that considered two measures: `similarity of the original word and the synonym`, the difference between the scores (probabilities) that are assigned to the original and distorted sentences by a language model. By using similarity, they aim to select words that are similar to the original word semantically, and by using a `language model` they try to favor word usages that are common.
 
@@ -49,7 +46,7 @@ They believed since almost all the successful author identification approaches a
 Github page: https://github.com/Rahgooy/wordnet_pan
 
 # 3.Keswani et al: Author Masking through Translation
-For the purpose of masking the identity of the author, they use a simple translation based approach. From the source language (English), the text is translated to an intermediate language before it gets finally translated back to English.
+For the purpose of masking the identity of the author, they use a simple translation-based approach. From the source language (English), the text is translated to an intermediate language before it gets finally translated back to English.
 
 ***Approach***:
 
@@ -71,3 +68,64 @@ They used the Europarl corpus for training which provides parallel translations 
 ![](https://github.com/HamedBabaei/author_obf/blob/master/wiki_files/keswani_2016_results_table.JPG)
 
 # 4.Mikhaylova et al: SU@PAN’2016: Author Obfuscation
+This approach consists of three main steps: 
+the first one is an evaluation of different metrics in the text that can indicate authorship; 
+the second one is the application of various transformations so that those metrics of the target text are adjusted towards the average level, while still keeping the meaning and the soundness of the text; 
+as a final step, they added random noise to the text.
+
+
+***Approach***:
+
+***1-calculating text metrics***:
+1. Average sentence word count;
+2. Punctuation to word count ratio;
+3. Stop words to word count ratio;
+4. Type-token ratio;
+5. POS to word count ratio: measured for four part-of-speech groups: nouns, verbs,
+adjectives, and adverbs;
+6. Words in all capital letters to word count ratio;
+7. Count of each word in the text.
+
+Calculation of “average values” that were obtained by calculating the average for the above metrics on the training corpus and a corpus of several public domain books from Project Gutenberg.
+
+**Project Gutenberg** books:
+- The Adventures of Sherlock Holmes by Sir Arthur Conan Doyle
+– History of the United States by Charles A. Beard and Mary R. Beard
+– Manual of Surgery Volume First: General Surgery by Alexis Thomson and Alexander Miles. Sixth Edition.
+– War and Peace, by Leo Tolstoy
+
+***2-Text Transformations***:
+1. *Splitting or merging sentences*: Merging is done by adding a random connecting word (and, as, yet) and randomly inserting punctuation - comma (,) or semicolon (;). splitting is also done if counts of noun and verb in the sentence so far they replace the `and` with `,` and capitalize the next word first letter.
+
+2. *Stop Words*: there are 2 kinds of transformation which done by regarding the stop words: (1) Removing stop words that carry little to no information. (2) Replacing stop words with their alternatives or with phrases with the same meaning.
+
+3. *Spelling*: if the spelling score of documents is high or low: (1) To increase the spelling score they apply spelling correction. (2) To decrease the score, they use a dictionary to insert common mistakes in the text.
+
+4. *Punctuation*: If the punctuation use is above average, they remove all punctuation used within the sentence except: `,` `;` `:`.  and if the punctuation used is bellow average: (1) randomly insert comma or semicolon before prepositions (2) inserting redundant symbols using the following schema:
+```
+! can be replaced with one of [!, !!, !!!]
+? can be replaced with one of [?, ??, ???, ?!?, !?!]
+```
+
+5. *Word Substitution*: replace the most or the least common words with synonyms. If the document type-token ratio is above average, most words used in the document are randomly replaced with their synonym or hypernym. else, they randomly replace the least used words with their definition from WordNet.
+
+6. *Paraphrase Corpus*: replace phrases from the text with their substitutions from a paraphrase corpus(Paraphrase Database- short version of PPDB) 
+
+7. *UppercaseWords*: all uppercase letters are substituted with lowercase ones if the word is in upper case and is shorter then three symbols.
+
+***3-Noise***:
+1. *Switching British and American English*: Randomly changing words from British to American English and vice versa.
+2. *Inserting random functional words*:  Randomly selected functional words are inserted at the beginning of the sentence. (The words are taken from a discourse marker vocabulary).
+
+***4-General Transformations***:
+1. Replacing short forms
+2. Replacing numbers with words
+3. Replacing equations: symbols are being replaced if an equation is found: + (plus), - (minus), * (multiplied by), / (divided by), = (equals), > (greater than), < (less than), <= (less than or equal to), >= (greater than or equal to).
+4. Replace symbols and abbreviations with words: as an example; % (percent), @ (at), abbreviations of person titles (such as Prof., Mr., Dr., etc.)
+5. Simple transformations with regular expressions:  `"(\w+) of (\w+)" is replaced with "\2’s \1"` This will slightly change the stop words rate
+
+* they experimented with Machine Translations too, and their manual evaluation of the text obtained with machine translation shows that very often the meaning of the obfuscated text differs from the original text.
+
+***Used Tools and corpus***:
+* NLTK
+* Paraphrase Database- short version of PPDB
