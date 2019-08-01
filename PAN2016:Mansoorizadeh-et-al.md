@@ -1,3 +1,5 @@
+# Author obfuscation using WordNet and language models
+
 They believed since almost all the successful author identification approaches are based on the word frequencies, the most obvious way to obfuscate a text is to distort those frequencies. So, they chose a subset of the most frequent words for an author and replace each one with one of their synonyms. In order to select the best synonym, that considered two measures: `similarity of the original word and the synonym`, the difference between the scores (probabilities) that are assigned to the original and distorted sentences by a language model. By using similarity, they aim to select words that are similar to the original word semantically, and by using a `language model` they try to favor word usages that are common.
 
 ***Approach***:
