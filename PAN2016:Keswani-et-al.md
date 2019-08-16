@@ -4,7 +4,7 @@ For the purpose of masking the identity of the author, they use a simple transla
 
 ## Approach:
 
-They translated an English sentence to French using Google translate and then use Bing translate to get the German sentence which will then be translated to English using Yandex and it was so fair translation but they got an error in TIRA due to a lot of API calls required by such a system. Finally, they opted to train their own translation models using Moses SMT toolkit. They used German and French as the intermediate languages: 
+They translated an English sentence to French using Google translate and then use Bing translate to get the German sentence which will then be translated to English using Yandex and it was so fair translation but they got an error in TIRA due to a lot of API calls required by such a system. Finally, they adopted to train their own translation models using Moses SMT toolkit. They used German and French as the intermediate languages: 
 ```
 English -> German -> French -> English.
 ```
