@@ -18,7 +18,7 @@
 | 4 |Rahgouy-2018| learn the author’s finger-prints by calculating several global statistics from document + After splitting the text to sentences, Distroid text using: **1)Word/Phrase Replacement** (WordNet + Word2Vec) **2)Contraction Transformation**(`PAN2017:Castro et al`) **3)Sentence Length Alteration**|
 | 5 |Bakhteew-2017| **Seq-2-Seq approach** + split the text into sentences then paraphrase sentence until Jaccard Similarity score between a set of tokens from an Original sentence and an Obfuscated sentence is less than a threshold + 2 methods used: **1)Methods that change the content of the sentences**(replace short forms for long ones_splitting and joining sentences_adjustment or removal introductory phrases) **2)Methods that change the content of the sentences**(Synonym replacing[word embedding as a source of synonymizing]_Encoder-Decoder Approach[LSTM based approach])|
 | 6 |Mansoorizadeh-2016|Distort author words frequencies + They chose a subset of the most frequent words and replace them with their synonyms + They used the advantage of KenLm score, WordNet score(wu), and author word usage distribution probability scores |
-| 7 | | |
+| 7 | Kocher et al-2018|This approach mainly focuses on retaining high soundness and sensibleness in the obfuscated texts with the reduced set of modifications + They use 20 rules to apply to the text and they also used hand made synonyms to replace with specific words_rules and details discussed in their page( which exist in this wiki)|
 
 ## ***Results***:
 
