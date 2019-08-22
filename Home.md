@@ -10,15 +10,15 @@
 * PAN2018:Rahgouy et al
 
 ## Survey of participant approaches
-|#|Team| Title | Approach Notes|
-|---|---|---|---|
-| 1 | | | |
-| 2 |Mihaylova-2016| | |
-| 3 |Keswani-2016| | |
-| 4 |Rahgouy-2018| | |
-| 5 |Bakhteew-2017| | |
-| 6 |Mansoorizadeh-2016| | |
-| 7 | | | |
+|#|Team| Approach Notes|
+|---|---|---|
+| 1 | | |
+| 2 |Mihaylova-2016| 3 main steps: **1-calculation of metrics that can indicate authorship**(using Project Gutenberg books) **2-various transformations to adjust metrics of the target text are adjusted towards the average level**(Splitting or merging sentences_Stop Words_Spelling_Punctuation_Word Substitution_Paraphrase Corpus_UppercaseWords_ ) **3-adding random noise**(Switching British and American English_Inserting random functional words)  + **they also add General Transformations**(Replacing short forms_Replacing numbers with words_Replacing equations_Replace symbols and abbreviations with words_Simple transformations with regular expressions)|
+| 3 |Keswani-2016| A simple translation-based approach + Translation through `English -> German -> French -> English` + translation models using Moses SMT toolkit |
+| 4 |Rahgouy-2018| |
+| 5 |Bakhteew-2017| |
+| 6 |Mansoorizadeh-2016|Distort author words frequencies + They chose a subset of the most frequent words and replace them with their synonyms + They used the advantage of KenLm score, WordNet score(wu), and author word usage distribution probability scores |
+| 7 | | |
 
 ## ***Results***:
 
