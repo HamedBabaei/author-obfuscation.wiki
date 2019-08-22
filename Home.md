@@ -15,8 +15,8 @@
 | 1 | | |
 | 2 |Mihaylova-2016| 3 main steps: **1-calculation of metrics that can indicate authorship**(using Project Gutenberg books) **2-various transformations to adjust metrics of the target text are adjusted towards the average level**(Splitting or merging sentences_Stop Words_Spelling_Punctuation_Word Substitution_Paraphrase Corpus_UppercaseWords_ ) **3-adding random noise**(Switching British and American English_Inserting random functional words)  + **they also add General Transformations**(Replacing short forms_Replacing numbers with words_Replacing equations_Replace symbols and abbreviations with words_Simple transformations with regular expressions)|
 | 3 |Keswani-2016| A simple translation-based approach + Translation through `English -> German -> French -> English` + translation models using Moses SMT toolkit |
-| 4 |Rahgouy-2018| |
-| 5 |Bakhteew-2017| |
+| 4 |Rahgouy-2018| learn the author’s finger-prints by calculating several global statistics from document + After splitting the text to sentences, Distroid text using: **1)Word/Phrase Replacement** (WordNet + Word2Vec) **2)Contraction Transformation**(`PAN2017:Castro et al`) **3)Sentence Length Alteration**|
+| 5 |Bakhteew-2017| **Seq-2-Seq approach** + split the text into sentences then paraphrase sentence until Jaccard Similarity score between a set of tokens from an Original sentence and an Obfuscated sentence is less than a threshold + 2 methods used: **1)Methods that change the content of the sentences**(replace short forms for long ones_splitting and joining sentences_adjustment or removal introductory phrases) **2)Methods that change the content of the sentences**(Synonym replacing[word embedding as a source of synonymizing]_Encoder-Decoder Approach[LSTM based approach])|
 | 6 |Mansoorizadeh-2016|Distort author words frequencies + They chose a subset of the most frequent words and replace them with their synonyms + They used the advantage of KenLm score, WordNet score(wu), and author word usage distribution probability scores |
 | 7 | | |
 
